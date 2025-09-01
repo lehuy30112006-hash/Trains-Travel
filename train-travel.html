@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Travel Types</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+  header { background: #2a7ae2; color: white; text-align: center; padding: 2rem; }
+  h1 { margin: 0; }
+  .container { display: flex; flex-wrap: wrap; justify-content: center; margin: 2rem; gap: 1rem; }
+  .card { background: white; border-radius: 10px; width: 220px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s; text-align: center; }
+  .card:hover { transform: translateY(-5px); }
+  .card img { width: 100%; border-radius: 10px 10px 0 0; }
+  .card h2 { margin: 0.5rem 0; }
+  .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+  .modal-content { background: white; border-radius: 10px; padding: 2rem; max-width: 600px; text-align: center; position: relative; }
+  .close { position: absolute; top: 10px; right: 20px; font-size: 1.5rem; cursor: pointer; }
+  .modal-content img { width: 100%; border-radius: 10px; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Train Travel Types</h1>
+  <p>Click on a train type to see history and images</p>
+</header>
+
+<div class="container">
+  <div class="card" onclick="openModal('🚄 High-Speed', 'High-speed trains were first developed in Japan in 1964 with the Shinkansen. Today, they are fast, efficient, and connect major cities around the world.', 'https://upload.wikimedia.org/wikipedia/commons/2/23/Shinkansen_N700.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Shinkansen_N700.jpg" alt="High-Speed Train">
+    <h2>High-Speed</h2>
+  </div>
+
+  <div class="card" onclick="openModal('✨ Luxury', 'Luxury trains like the Venice Simplon-Orient-Express date back to the 1920s. They offer exclusive comfort, fine dining, and elegant interiors.', 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Venice_Simplon-Orient-Express_carriage.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Venice_Simplon-Orient-Express_carriage.jpg" alt="Luxury Train">
+    <h2>Luxury</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🏔 Scenic/Tourist', 'Scenic trains like the Bernina Express offer panoramic views and travel through UNESCO World Heritage landscapes, providing unforgettable tourist experiences.', 'https://upload.wikimedia.org/wikipedia/commons/5/55/Bernina_Express.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Bernina_Express.jpg" alt="Scenic Train">
+    <h2>Scenic/Tourist</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🌍 Long-Distance', 'The Trans-Siberian Railway, completed in 1916, is the longest railway line in the world. Long-distance trains cover thousands of kilometers, often over several days.', 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Trans-Siberian_Railway.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Trans-Siberian_Railway.jpg" alt="Long-Distance Train">
+    <h2>Long-Distance</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🚉 Regional/Intercity', 'Regional and intercity trains provide local connections and frequent service. They became widespread in Europe and the USA during the 19th and 20th centuries.', 'https://upload.wikimedia.org/wikipedia/commons/f/f0/DB_Regio_Bahn.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/DB_Regio_Bahn.jpg" alt="Regional Train">
+    <h2>Regional/Intercity</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🛌 Night/Sleeper', 'Night trains offer accommodation for overnight travel. The Nightjet service in Europe continues the long tradition of sleeper trains from the 19th century.', 'https://upload.wikimedia.org/wikipedia/commons/3/36/Nightjet_Sleeper.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Nightjet_Sleeper.jpg" alt="Night/Sleeper Train">
+    <h2>Night/Sleeper</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🚂 Heritage/Vintage', 'Heritage trains preserve historic rolling stock, often steam-powered. The Jacobite in Scotland is famous for nostalgic experiences and cinematic appearances.', 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Jacobite_Steam_Train.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Jacobite_Steam_Train.jpg" alt="Heritage Train">
+    <h2>Heritage/Vintage</h2>
+  </div>
+
+  <div class="card" onclick="openModal('🏙 Urban Tourist', 'Urban tourist trains, like Lisbon\'s Tram 28, provide sightseeing experiences within cities, often highlighting cultural landmarks.', 'https://upload.wikimedia.org/wikipedia/commons/0/01/Lisbon_tram_28.jpg')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Lisbon_tram_28.jpg" alt="Urban Tourist Train">
+    <h2>Urban Tourist</h2>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <img id="modalImage" src="" alt="">
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+function openModal(title, text, img) {
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalText').innerText = text;
+  document.getElementById('modalImage').src = img;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
